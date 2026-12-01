@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak založit s.r.o. a zaměstnat prvního člověka</title>
+<meta name="description" content="Postup založení s.r.o., poplatky, povinnosti zaměstnavatele a ukázky dokumentů na příkladu Serverna s.r.o.">
+<style>
+  :root{
+    --bg:#EEF1EC; --surface:#FFFFFF; --ink:#0E1420; --muted:#4A5568; --faint:#6B7686;
+    --line:#D5DAE1; --accent:#18764E; --accent-soft:#E6F7EE; --amber:#F2B84B; --amber-soft:#FDF3DC;
+    --hero:#0E1420; --hero-ink:#D5DAE1; --hero-accent:#2BD98F;
+    --mono:"Courier New",ui-monospace,Menlo,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0B101A; --surface:#141B29; --ink:#E6EAF0; --muted:#A9B3C2; --faint:#8793A5;
+      --line:#263044; --accent:#2BD98F; --accent-soft:#12302A; --amber:#F2B84B; --amber-soft:#2E2613;
+      --hero:#070B12;
+    }
+    :root:not([data-theme="light"]) .icon{filter:brightness(1.6) saturate(1.2)}
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.mono{font-family:var(--mono)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1.2;margin:0 0 .5rem;letter-spacing:-.01em}
+  h3{font-size:1.05rem;margin:0 0 .35rem}
+  p{margin:0 0 1rem}
+  .eyebrow{font:700 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+  .lead{color:var(--muted);max-width:62ch}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--hero) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14}
+  nav .wrap{display:flex;gap:20px;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  nav .brand{font:700 .95rem var(--mono);color:var(--hero-accent);padding:14px 0}
+  nav a{color:var(--hero-ink);text-decoration:none;font:.82rem var(--mono);padding:14px 0;opacity:.8}
+  nav a:hover{opacity:1;color:#fff}
+
+  /* hero */
+  header.hero{background:var(--hero);color:var(--hero-ink);padding:84px 0 72px}
+  .hero h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.08;margin:0 0 1rem;color:#fff;letter-spacing:-.02em;max-width:18ch}
+  .hero h1 span{color:var(--hero-accent)}
+  .hero p{max-width:56ch;font-size:1.1rem;opacity:.85}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.6rem}
+  .tag{font:.78rem var(--mono);border:1px solid #ffffff2e;border-radius:999px;padding:5px 12px;color:var(--hero-ink)}
+  .tag b{color:var(--hero-accent);font-weight:700}
+
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  section.dark{background:var(--hero);color:var(--hero-ink);border:0}
+  section.dark h2{color:#fff} section.dark .lead{color:#a9b3c2} section.dark .eyebrow{color:var(--hero-accent)}
+
+  .grid{display:grid;gap:16px;margin-top:2rem}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card p{margin:0;color:var(--muted);font-size:.96rem}
+  .icon{width:40px;height:40px;display:block;margin-bottom:12px}
+  .big{font:700 2.3rem/1 var(--mono);color:var(--accent);margin-bottom:.5rem}
+
+  .callout{margin-top:1.6rem;padding:16px 20px;border-radius:12px;background:var(--accent-soft);border-left:4px solid var(--accent);font-size:.96rem}
+  .callout.warn{background:var(--amber-soft);border-left-color:var(--amber)}
+  .callout b{font-family:var(--mono)}
+
+  /* steps */
+  .steps{counter-reset:s;list-style:none;padding:0;margin:2rem 0 0;display:grid;gap:14px}
+  .steps li{display:grid;grid-template-columns:52px 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;align-items:start}
+  .steps li::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 1.15rem var(--mono)}
+  .steps p{margin:0;color:var(--muted);font-size:.96rem}
+  [data-theme] .steps li::before{color:#fff}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .steps li::before{color:#06150e}}
+
+  /* document mockups */
+  .doc{background:#fff;color:#0E1420;border-radius:6px;padding:26px 26px 20px;box-shadow:0 14px 40px #0003;position:relative;font-size:.9rem}
+  .doc h3{font-size:1.05rem;margin:0}
+  .doc .sub{font:.74rem var(--mono);color:#6B7686;margin-bottom:14px;padding-bottom:12px;border-bottom:2px solid #0E1420}
+  .doc dl{margin:0}
+  .doc dl div{display:grid;grid-template-columns:140px 1fr;gap:10px;padding:7px 0;border-bottom:1px dashed #D5DAE1}
+  .doc dt{font:.74rem var(--mono);color:#6B7686;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+  .doc dd{margin:0;font-weight:600}
+  .stamp{position:absolute;top:16px;right:16px;font:700 .68rem var(--mono);letter-spacing:.1em;color:#a1741a;border:1.5px solid #a1741a;border-radius:4px;padding:2px 7px;transform:rotate(3deg);background:#F2B84B22}
+  .doc-note{font:.72rem var(--mono);color:var(--faint);margin-top:12px}
+  .side-list{margin:0;padding:0;list-style:none}
+  .side-list li{padding:7px 0 7px 26px;position:relative;border-bottom:1px solid var(--line);font-size:.95rem}
+  .side-list li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+
+  .stats{display:flex;flex-wrap:wrap;gap:12px;margin:1.4rem 0}
+  .stat{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px 18px}
+  .stat b{display:block;font:700 1.5rem var(--mono);color:var(--accent)}
+  .stat span{font-size:.85rem;color:var(--muted)}
+
+  /* price table */
+  table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:2rem}
+  th,td{padding:13px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:.96rem}
+  th{font:.74rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--faint);background:color-mix(in srgb,var(--bg) 60%,var(--surface))}
+  td:last-child,th:last-child{text-align:right;white-space:nowrap;font-family:var(--mono)}
+  tr.total td{background:var(--accent-soft);font-weight:700;font-size:1.05rem;border-bottom:0}
+  .src{font-size:.82rem;color:var(--faint);margin-top:1rem}
+
+  /* divider */
+  .divider{background:var(--hero);color:#fff;text-align:center;padding:110px 20px;border:0}
+  .divider h2{font-size:clamp(2rem,5vw,3.2rem);color:#fff}
+  .divider h2 span{color:var(--hero-accent)}
+  .divider p{color:var(--hero-ink);opacity:.8;max-width:50ch;margin:0 auto}
+
+  /* timeline */
+  .timeline{list-style:none;margin:2rem 0 0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+  .timeline li{position:relative;padding:0 0 26px 22px}
+  .timeline li::before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+  .timeline li.day::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 5px var(--amber-soft)}
+  .timeline .when{font:700 .8rem var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+  .timeline li.day .when{color:#a1741a}
+  .timeline p{margin:.15rem 0 0}
+
+  /* calculator */
+  .calc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .calc label{font:.78rem var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+  .calc input{width:100%;font:700 1.6rem var(--mono);padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:6px 0 16px}
+  .calc input:focus{outline:none;border-color:var(--accent)}
+  .calc .row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-family:var(--mono);font-size:.95rem}
+  .calc .row.sum{border:0;border-top:2px solid var(--ink);margin-top:6px;padding-top:14px;font-weight:700;font-size:1.15rem;color:var(--accent)}
+
+  .plain-list{padding-left:1.1rem;margin:1rem 0 0}
+  .plain-list li{margin:.5rem 0}
+
+  /* cheat sheet */
+  .cheat{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:2rem}
+  .cheat .card h3{margin-bottom:1rem;color:var(--accent)}
+  .cheat ul{list-style:none;margin:0;padding:0}
+  .cheat li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:.96rem}
+  .cheat .icon{width:28px;height:28px;margin:0;flex:none}
+
+  footer{background:var(--hero);color:var(--hero-ink);padding:60px 0 50px;font-size:.9rem}
+  footer h2{color:#fff;font-size:1.4rem}
+  footer ul{padding:0;list-style:none;columns:2 320px;column-gap:40px}
+  footer li{margin-bottom:.7rem;break-inside:avoid;opacity:.85}
+  footer li b{font-family:var(--mono);color:var(--hero-accent)}
+  footer .small{margin-top:1.5rem;font-size:.82rem;opacity:.6}
+
+  @media (max-width:560px){
+    section{padding:52px 0}
+    .doc dl div{grid-template-columns:1fr;gap:0}
+    .steps li{grid-template-columns:44px 1fr;gap:12px}
+    th,td{padding:11px 12px;font-size:.9rem}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">Serverna s.r.o.</span>
+    <a href="#kostka">s.r.o. v kostce</a>
+    <a href="#postup">Postup</a>
+    <a href="#notar">U notáře</a>
+    <a href="#ukazky">Ukázky</a>
+    <a href="#cena">Cena</a>
+    <a href="#zamestnanec">Zaměstnanec</a>
+    <a href="#odvody">Odvody</a>
+    <a href="#tahak">Tahák</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--hero-accent)">FF1 · příklad: Serverna s.r.o.</div>
+    <h1>Jak založit <span>s.r.o.</span> a zaměstnat prvního člověka</h1>
+    <p>Postup, poplatky, povinnosti zaměstnavatele a ukázky dokumentů. Celé na příkladu firmy Serverna s.r.o.</p>
+    <div class="tags">
+      <span class="tag"><b>3</b> společníci po 1/3</span>
+      <span class="tag"><b>300 000 Kč</b> základní kapitál</span>
+      <span class="tag"><b>5–7 tis. Kč</b> náklady na založení</span>
+      <span class="tag">stav k <b>1. 12. 2026</b></span>
+    </div>
+  </div>
+</header>
+
+<section id="kostka">
+  <div class="wrap">
+    <div class="eyebrow">Základy</div>
+    <h2>s.r.o. v kostce</h2>
+    <div class="grid g4">
+      <div class="card"><div class="big">1 Kč</div><h3>Nejnižší vklad</h3><p>Nejnižší možný vklad společníka. Základní kapitál tak může začínat na 1 Kč.</p></div>
+      <div class="card"><div class="big">∞</div><h3>Omezené ručení</h3><p>Společníci ručí za dluhy firmy jen do výše svých nesplacených vkladů, ne celým majetkem.</p></div>
+      <div class="card"><div class="big">§</div><h3>Notář</h3><p>Bez notářského zápisu s.r.o. založit nejde. Notář umí firmu rovnou zapsat do rejstříku.</p></div>
+      <div class="card"><div class="big">=</div><h3>Zápis = vznik</h3><p>Firma vzniká až dnem zápisu do obchodního rejstříku. Teprve pak může podnikat.</p></div>
+    </div>
+    <div class="callout"><b>Serverna:</b> 3 společníci po 1/3, vklady 3 × 100 000 Kč = základní kapitál 300 000 Kč, jednatel Ondřej Jurka.</div>
+  </div>
+</section>
+
+<section id="postup">
+  <div class="wrap">
+    <div class="eyebrow">Krok za krokem</div>
+    <h2>Postup založení v 5 krocích</h2>
+    <ol class="steps">
+      <li><div><h3>Notářský zápis</h3><p>Společenská smlouva (víc společníků) nebo zakladatelská listina (jeden).</p></div></li>
+      <li><div><h3>Živnost</h3><p>Ohlášení živnosti, správní poplatek 1 000 Kč. Často zařídí notář.</p></div></li>
+      <li><div><h3>Splacení vkladu</h3><p>Správce vkladu založí účet. Na každý peněžitý vklad aspoň 30 %.</p></div></li>
+      <li><div><h3>Obchodní rejstřík</h3><p>Přímý zápis u notáře, firma bývá zapsaná do druhého dne. Přes soud trvá déle.</p></div></li>
+      <li><div><h3>Finanční úřad</h3><p>Přihláška k registraci k dani z příjmů do 15 dnů od vzniku firmy.</p></div></li>
+    </ol>
+    <div class="callout warn"><b>Pozor na lhůtu:</b> návrh na zápis se musí podat do 6 měsíců od založení, jinak se na založení hledí, jako by se od smlouvy odstoupilo.</div>
+  </div>
+</section>
+
+<section id="notar">
+  <div class="wrap">
+    <div class="eyebrow">Příprava</div>
+    <h2>Co přinést k notáři</h2>
+    <div class="grid g3">
+      <div class="card"><img class="icon" src="../img/image-4-1.png" alt=""><h3>Doklady totožnosti</h3><p>Občanky všech společníků a jednatele.</p></div>
+      <div class="card"><img class="icon" src="../img/image-4-2.png" alt=""><h3>Název firmy</h3><p>Nezaměnitelný s jinou firmou, dobré si ho předem ověřit s notářem.</p></div>
+      <div class="card"><img class="icon" src="../img/image-4-3.png" alt=""><h3>Sídlo</h3><p>Souhlas vlastníka nemovitosti nebo nájemní smlouva, výpis z katastru.</p></div>
+      <div class="card"><img class="icon" src="../img/image-4-4.png" alt=""><h3>Podklady jednatele</h3><p>Výpis z rejstříku trestů, čestné prohlášení, souhlas se zápisem s ověřeným podpisem.</p></div>
+      <div class="card"><img class="icon" src="../img/image-4-5.png" alt=""><h3>Potvrzení banky</h3><p>Doklad, že je splacený vklad (správce vkladu, účet firmy).</p></div>
+      <div class="card"><img class="icon" src="../img/image-4-6.png" alt=""><h3>Živnostenské oprávnění</h3><p>Výpis ze živnostenského rejstříku, nebo ohlášení živnosti přes notáře.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ukazky" class="dark">
+  <div class="wrap">
+    <div class="eyebrow">Ukázky dokumentů</div>
+    <h2>Společenská smlouva a ohlášení živnosti</h2>
+    <p class="lead">Zjednodušené makety, ne oficiální tiskopisy.</p>
+
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <div class="doc">
+          <span class="stamp">VZOR</span>
+          <h3>Společenská smlouva</h3>
+          <div class="sub">notářský zápis · Serverna s.r.o.</div>
+          <dl>
+            <div><dt>Obchodní firma</dt><dd>Serverna s.r.o.</dd></div>
+            <div><dt>Sídlo</dt><dd>Praha [přesná adresa]</dd></div>
+            <div><dt>Předmět podnikání</dt><dd>Výroba, obchod a služby neuvedené v příl. 1–3 ŽZ</dd></div>
+            <div><dt>Společníci a vklady</dt><dd>A. Hanoušek, O. Jurka, V. Kavan · 3 × 100 000 Kč</dd></div>
+            <div><dt>Základní kapitál</dt><dd>300 000 Kč</dd></div>
+            <div><dt>Jednatelé a jednání</dt><dd>1 jednatel: Ondřej Jurka, jedná samostatně</dd></div>
+            <div><dt>Správce vkladu</dt><dd>[jméno] · [datum]</dd></div>
+          </dl>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3>Povinné náležitosti</h3>
+          <ul class="side-list">
+            <li>název (firma) a sídlo</li><li>předmět podnikání</li><li>společníci a jejich vklady</li>
+            <li>výše základního kapitálu</li><li>počet jednatelů a jak jednají</li><li>správce vkladu a lhůta splacení</li>
+          </ul>
+          <div class="callout" style="margin-top:14px">Když smlouva obsahuje jen povinné náležitosti a vklady jsou v penězích, je soudní poplatek za zápis <b>0 Kč</b>.</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="doc">
+          <span class="stamp">VZOR</span>
+          <h3>Jednotný registrační formulář</h3>
+          <div class="sub">právnická osoba · ohlášení živnosti</div>
+          <dl>
+            <div><dt>Obchodní firma</dt><dd>Serverna s.r.o.</dd></div>
+            <div><dt>Sídlo</dt><dd>Praha [přesná adresa]</dd></div>
+            <div><dt>Statutární orgán</dt><dd>jednatel Ondřej Jurka</dd></div>
+            <div><dt>Druh živnosti</dt><dd>volná</dd></div>
+            <div><dt>Obor činnosti</dt><dd>56 – hosting a související činnosti</dd></div>
+            <div><dt>Den zahájení</dt><dd>[datum zápisu do rejstříku]</dd></div>
+            <div><dt>Další přihlášky</dt><dd>[x] finanční úřad</dd></div>
+          </dl>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <p style="color:var(--ink)">Podává se na živnostenském úřadě, poštou, elektronicky nebo přes notáře. Jedním formulářem lze zároveň podat i přihlášku k registraci u finančního úřadu.</p>
+          <div class="stats">
+            <div class="stat"><b>1 000 Kč</b><span>správní poplatek</span></div>
+            <div class="stat"><b>do 15 dnů</b><span>vydá úřad výpis ze živnostenského rejstříku</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cena">
+  <div class="wrap">
+    <div class="eyebrow">Peníze</div>
+    <h2>Kolik stojí založení</h2>
+    <table>
+      <thead><tr><th>Položka</th><th>Cena</th></tr></thead>
+      <tbody>
+        <tr><td>Notářský zápis o založení</td><td>cca 2 000 Kč + DPH</td></tr>
+        <tr><td>Notářský zápis o osvědčení pro rejstřík</td><td>1 000 Kč + DPH</td></tr>
+        <tr><td>Zápis do obchodního rejstříku notářem</td><td>300 Kč + DPH</td></tr>
+        <tr><td>Soudní poplatek: jen povinné náležitosti a vklady v penězích</td><td>0 Kč</td></tr>
+        <tr><td>Soudní poplatek: jinak přes notáře / přes soud</td><td>2 700 Kč / 6 000 Kč</td></tr>
+        <tr><td>Ohlášení živnosti</td><td>1 000 Kč</td></tr>
+        <tr><td>Zápis skutečného majitele (soudní poplatek)</td><td>1 000 Kč</td></tr>
+        <tr class="total"><td>Nejlevnější cesta, celkem cca</td><td>5–7 tis. Kč</td></tr>
+      </tbody>
+    </table>
+    <p class="src">Plus vlastní základní kapitál, který ale zůstává firmě (u Serverny 300 000 Kč). Částky podle BusinessInfo, ePrávo a Pohoda; odměny notáře se mohou lišit podle rozsahu smlouvy.</p>
+  </div>
+</section>
+
+<section class="divider">
+  <h2>Firma stojí. <span>Teď první zaměstnanec.</span></h2>
+  <p>Co zařídit před nástupem, do 8 dnů po něm a pak každý měsíc.</p>
+</section>
+
+<section id="zamestnanec">
+  <div class="wrap">
+    <div class="eyebrow">Kolem dne nástupu</div>
+    <h2>Co a kdy</h2>
+    <ul class="timeline">
+      <li><div class="when">15 až 2 pracovní dny předem</div><p>Registrace zaměstnavatele u ČSSZ (jen elektronicky: ePortál nebo datovka).</p></li>
+      <li><div class="when">Nejpozději před nástupem</div><p>Přihlásit zaměstnance u ČSSZ (nejdřív 8 dní předem) a podepsat pracovní smlouvu.</p></li>
+      <li class="day"><div class="when">Den nástupu</div><p>Zaměstnanec nastupuje do práce.</p></li>
+      <li><div class="when">Do 8 dnů</div><p>Oznámit nástup zdravotní pojišťovně zaměstnance.</p></li>
+      <li><div class="when">Do 8 dnů</div><p>Registrace u finančního úřadu jako plátce daně ze závislé činnosti.</p></li>
+    </ul>
+    <div class="callout warn">Vstupní lékařská prohlídka je povinná jen u rizikových prací (kategorie 2R, 3, 4), u mladistvých a u prací se zvláštní zdravotní způsobilostí.</div>
+  </div>
+</section>
+
+<section id="odvody">
+  <div class="wrap">
+    <div class="eyebrow">Každý měsíc</div>
+    <h2>Odvody a hlášení</h2>
+    <div class="grid g3">
+      <div class="card"><div class="big">24,8 %</div><p>sociální pojištění, které platí zaměstnavatel z hrubé mzdy</p></div>
+      <div class="card"><div class="big">9 %</div><p>zdravotní pojištění, které platí zaměstnavatel z hrubé mzdy</p></div>
+      <div class="card"><div class="big">do 20.</div><p>dne následujícího měsíce se posílá pojistné ČSSZ i pojišťovně</p></div>
+    </div>
+
+    <div class="grid g2" style="align-items:start;margin-top:32px">
+      <div>
+        <h3>Měsíční agenda</h3>
+        <ul class="side-list" style="margin-top:12px">
+          <li>Výplata mzdy a výplatní páska</li>
+          <li>Sražení zálohy na daň a její odvod finančnímu úřadu</li>
+          <li>Jednotné měsíční hlášení zaměstnavatele (JMHZ) přes ČSSZ</li>
+          <li>Po konci roku vyúčtování daně ze závislé činnosti</li>
+        </ul>
+      </div>
+      <div class="calc">
+        <label for="gross">Příklad: hrubá mzda (Kč)</label>
+        <input id="gross" type="number" inputmode="numeric" min="0" step="1000" value="40000">
+        <div class="row"><span>Hrubá mzda</span><span id="c-gross">40 000 Kč</span></div>
+        <div class="row"><span>+ sociální 24,8 %</span><span id="c-soc">9 920 Kč</span></div>
+        <div class="row"><span>+ zdravotní 9 %</span><span id="c-zdr">3 600 Kč</span></div>
+        <div class="row sum"><span>Firmu stojí</span><span id="c-sum">53 520 Kč</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Povinnosti</div>
+    <h2>Další povinnosti zaměstnavatele</h2>
+    <div class="grid g3">
+      <div class="card"><img class="icon" src="../img/image-11-1.png" alt=""><h3>Pracovní smlouva</h3><p>Písemně, nejpozději v den nástupu. Druh práce, místo výkonu práce a den nástupu.</p></div>
+      <div class="card"><img class="icon" src="../img/image-11-2.png" alt=""><h3>Evidence pracovní doby</h3><p>Průběžně vést odpracované hodiny, přestávka nejpozději po 6 hodinách práce.</p></div>
+      <div class="card"><img class="icon" src="../img/image-11-3.png" alt=""><h3>BOZP</h3><p>Seznámit s bezpečností práce, vyhodnotit rizika, vést dokumentaci.</p></div>
+      <div class="card"><img class="icon" src="../img/image-11-4.png" alt=""><h3>Pojištění odpovědnosti</h3><p>Zákonné pojištění pro případ pracovního úrazu nebo nemoci z povolání.</p></div>
+      <div class="card"><img class="icon" src="../img/image-11-5.png" alt=""><h3>Mzdová evidence</h3><p>Mzdové listy a podklady pro odvody, hlášení a roční vyúčtování.</p></div>
+      <div class="card"><img class="icon" src="../img/image-11-6.png" alt=""><h3>Minimální mzda</h3><p>Mzda nesmí být nižší než zákonná minimální mzda.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="eyebrow">Ukázky dokumentů k nástupu</div>
+    <h2>Pracovní smlouva a oznámení pojišťovně</h2>
+    <p class="lead">Zjednodušené makety, ne oficiální tiskopisy.</p>
+    <div class="grid g2" style="align-items:start">
+      <div class="doc">
+        <span class="stamp">VZOR</span>
+        <h3>Pracovní smlouva</h3>
+        <div class="sub">uzavřená podle zákoníku práce</div>
+        <dl>
+          <div><dt>Zaměstnavatel</dt><dd>Serverna s.r.o., jednatel O. Jurka</dd></div>
+          <div><dt>Zaměstnanec</dt><dd>[jméno, datum narození, adresa]</dd></div>
+          <div><dt>Druh práce</dt><dd>technik zákaznické podpory</dd></div>
+          <div><dt>Místo výkonu práce</dt><dd>Praha</dd></div>
+          <div><dt>Den nástupu</dt><dd>[datum]</dd></div>
+          <div><dt>Mzda (mzdový výměr)</dt><dd>[__ Kč hrubého měsíčně]</dd></div>
+        </dl>
+      </div>
+      <div class="doc">
+        <span class="stamp">VZOR</span>
+        <h3>Hromadné oznámení zaměstnavatele</h3>
+        <div class="sub">pro zdravotní pojišťovnu zaměstnance</div>
+        <dl>
+          <div><dt>Kód akce</dt><dd>P (přihlášení)</dd></div>
+          <div><dt>Číslo pojištěnce</dt><dd>[rodné číslo]</dd></div>
+          <div><dt>Příjmení a jméno</dt><dd>[jméno zaměstnance]</dd></div>
+          <div><dt>Datum nástupu</dt><dd>[datum]</dd></div>
+          <div><dt>Zaměstnavatel, IČO</dt><dd>Serverna s.r.o., [IČO]</dd></div>
+          <div><dt>Podpis a datum</dt><dd>[jednatel]</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tahak">
+  <div class="wrap">
+    <div class="eyebrow">Shrnutí</div>
+    <h2>Tahák na jeden pohled</h2>
+    <div class="cheat">
+      <div class="card">
+        <h3>Založení s.r.o.</h3>
+        <ul>
+          <li><img class="icon" src="../img/image-13-1.png" alt="">Notářský zápis o založení</li>
+          <li><img class="icon" src="../img/image-13-2.png" alt="">Ohlášení živnosti (1 000 Kč)</li>
+          <li><img class="icon" src="../img/image-13-3.png" alt="">Splacení vkladů u správce vkladu</li>
+          <li><img class="icon" src="../img/image-13-4.png" alt="">Zápis do obchodního rejstříku</li>
+          <li><img class="icon" src="../img/image-13-5.png" alt="">FÚ: registrace do 15 dnů od vzniku</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>První zaměstnanec</h3>
+        <ul>
+          <li><img class="icon" src="../img/image-13-6.png" alt="">ČSSZ: registrace 15 až 2 prac. dny předem</li>
+          <li><img class="icon" src="../img/image-13-7.png" alt="">ČSSZ: přihlásit zaměstnance před nástupem</li>
+          <li><img class="icon" src="../img/image-13-8.png" alt="">Pracovní smlouva písemně</li>
+          <li><img class="icon" src="../img/image-13-9.png" alt="">Pojišťovna a FÚ do 8 dnů</li>
+          <li><img class="icon" src="../img/image-13-10.png" alt="">Měsíčně: mzda, odvody do 20., JMHZ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>Zdroje</h2>
+    <ul>
+      <li><b>portal.gov.cz</b> – Založení obchodní společnosti; Oznámení o nástupu zaměstnance zdravotní pojišťovně</li>
+      <li><b>businessinfo.cz</b> – Zápis do obchodního rejstříku; náklady na založení s.r.o.</li>
+      <li><b>epravo.cz</b> – Kolik stojí založit společnost s ručením omezeným</li>
+      <li><b>podnikatel.cz</b> – Praktický průvodce založením s.r.o.</li>
+      <li><b>cssz.gov.cz</b> – Evidence zaměstnavatelů a zaměstnanců (JMHZ, od 1. 7. 2026); sazby pojistného</li>
+      <li><b>financnisprava.gov.cz</b> – Registrace při zahájení podnikání</li>
+      <li><b>vzp.cz</b> – Oznamovací povinnost zaměstnavatele</li>
+      <li><b>fakturoid.cz</b> – Povinnosti zaměstnavatele (aktualizováno 25. 11. 2026)</li>
+      <li><b>money.cz</b> – Vstupní lékařské prohlídky</li>
+    </ul>
+    <p class="small">Ukázky formulářů jsou zjednodušené makety, ne oficiální tiskopisy. Stav informací k 1. 12. 2026.</p>
+  </div>
+</footer>
+
+<script>
+  const g=document.getElementById('gross');
+  const f=n=>Math.round(n).toLocaleString('cs-CZ').replace(/ /g,' ')+' Kč';
+  function calc(){
+    const v=Math.max(0,parseFloat(g.value)||0);
+    document.getElementById('c-gross').textContent=f(v);
+    document.getElementById('c-soc').textContent=f(v*0.248);
+    document.getElementById('c-zdr').textContent=f(v*0.09);
+    document.getElementById('c-sum').textContent=f(v*1.338);
+  }
+  g.addEventListener('input',calc);calc();
+</script>
+</body>
+</html>
